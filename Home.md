@@ -1,1 +1,10 @@
-Welcome to the CPOrm wiki!
+# CPOrm
+
+CPOrm is a small and quick ORM that aims to bring the ease of use that you would expect of an ORM to android content providers.  It functions like an ORM, but does all of its querying logic using the android content provider framework, making your app work better with android's build in features.  
+
+
+### Contents
+1. Setup & Basic Usage
+2. Selects
+3. Loaders
+4. Advance Features
