@@ -4,7 +4,7 @@ CPOrm is a small and quick ORM that aims to bring the ease of use that you would
 
 
 ### Contents
-1. Setup & Basic Usage
+1. [Setup & Basic Usage](https://github.com/Wackymax/CPOrm/wiki/Setup-&-Basic-Usage)
 2. Selects
 3. Loaders
 4. Advance Features
