@@ -8,3 +8,4 @@ CPOrm is a small and quick ORM that aims to bring the ease of use that you would
 2. [Selects] (https://github.com/Wackymax/CPOrm/wiki/Selects)
 3. [Loaders] (https://github.com/Wackymax/CPOrm/wiki/Loaders)
 4. [Advance Features](https://github.com/Wackymax/CPOrm/wiki/Advance-Features)
+5. [Performance](https://github.com/Wackymax/CPOrm/wiki/Performance)
