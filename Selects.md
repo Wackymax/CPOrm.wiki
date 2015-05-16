@@ -1,6 +1,6 @@
 # Selects
 
-Selects are an important part of every ORM, and CPOrm does it in a powerfull and flexible way. The select class is what you will use to retrieve any data in the ORM. This is not the only way though, you can query your data through conventional means as well, but this will make your life easier.  
+Selects are an important part of every ORM, and CPOrm does it in a powerful and flexible way. The select class is what you will use to retrieve any data in the ORM. This is not the only way though, you can query your data through conventional means as well, but this will make your life easier.  
 
 The select class requires the following things:
 * Set the table you would like to query.
