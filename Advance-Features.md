@@ -2,7 +2,7 @@
 CPOrm has some other advance features that make it easier to work with android content providers. Some of the features have already been discussed in the Select and Loader pages. 
 
 ### Sync
-CPOrm supports syncing code using the androids Sync Adapters. The nice thing is android will schedule a sync to occur when any data changes occur in your database. When syncing information you don't want to make changes to the data letting android schedule the sync again, for this reason making updates in the sync adapter, you must use the CPSync helper to udpate information in the ORM, this will tell the ORM not to notify android of data changes to be sync.
+CPOrm supports syncing code using the androids Sync Adapters. The nice thing is android will schedule a sync to occur when any data changes occur in your database. When syncing information you don't want to make changes to the data letting android schedule the sync again, for this reason making updates in the sync adapter, you must use the CPSync helper to update information in the ORM, this will tell the ORM not to notify android of data changes to be sync.
 ```java
 //Inserts
 CPSyncHelper.insert(Context context, ContentProviderClient provider, T... dataModelObjects);
