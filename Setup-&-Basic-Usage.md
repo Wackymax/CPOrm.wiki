@@ -1,6 +1,6 @@
 # Setup & Basic Usage
 
-To start using the ORM you will first have to add it to your project.  The preferred way is to use a gradle dependency:
+To start using the ORM you will first have to add it to your project.  The preferred way is to use a Gradle dependency:
 
 ```
 compile 'za.co.cporm:CPOrm:2.5'
@@ -80,7 +80,7 @@ Next you need to tell android that your application has a content provider that 
 ```
 The authority for the provider must be the same as the one specified in the meta data tag, otherwise the ORM will not know what provider to query. The provider name should be left as is, this is the Content Provider created by the ORM to server request.  The exported=false tells android that the data should not be available to other applications, you can set this to true if you want to expose you data to 3rd party applications.  
 
-As a convenience you can initialize the ORM in your AppController, this will allow you to execute queries without supplying the context everytime
+As a convenience you can initialize the ORM in your Application class, this will allow you to execute queries without supplying the context every time.
 
 ```java
 CPOrm.initialize(Application application)
