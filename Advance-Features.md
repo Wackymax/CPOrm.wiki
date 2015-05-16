@@ -52,3 +52,17 @@ public class Role extends CPDefaultRecord<Role> {
 public class User extends CPDefaultRecord<User> {
 }
 ```
+
+### Index
+CPOrm supports the creation of indexes on tables. Indexes can also be inherited from super classes, so if you have models extending a super class, they will also inherit the creation of the indexes for that model
+```java
+@Indices(indices =
+        {
+                @Index( indexName = "IDX_SYNC_TIMESTAMP", indexColumns = {"sync_timestamp"})
+        })
+public abstract class SyncModel extends CPDefaultRecord<SyncModel> {
+
+    @Column
+    private Date syncTimestamp;
+}
+```
