@@ -37,7 +37,7 @@ public class ExampleActivity implements LoaderManager.LoaderCallbacks<Cursor> {
 }
 ```
 
-Another easy way might be to use the loader call back classes, this is a very basic loader listener that just changes the cursor a list adaptor
+Another easy way might be to use the loader call back classes, this is a very basic loader listener that just changes the cursor a list adapter
 ```java
 CPOrmCursorAdaptor cursorAdaptor = new ExampleCursorAdaptor(this, android.R.id.layout.simple_list_item_1);
 listView.setAdapter(cursorAdaptor);
