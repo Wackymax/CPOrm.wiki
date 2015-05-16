@@ -66,3 +66,121 @@ public abstract class SyncModel extends CPDefaultRecord<SyncModel> {
     private Date syncTimestamp;
 }
 ```
+
+### Column Mapping
+CPOrm supports the ability for you to create your own column mappings. This allows you to map any java type to any column, and handle the translation of that type to and from the columns. To do this you will need to create your own column type mapping, and register that with the ORM.
+
+Create the Column Mapping.
+```java
+public class ExampleColumnMapping implements SqlColumnMapping {
+
+    @Override
+    public Class<?> getJavaType() {
+
+        return List.class;
+    }
+
+    @Override
+    public String getSqlColumnTypeName() {
+
+        return "BLOB";
+    }
+
+    @Override
+    public Object toSqlType(Object source) {
+
+        ByteArrayOutputStream outputStream = null;
+        ObjectOutputStream objectOutputStream = null;
+        try {
+            outputStream = new ByteArrayOutputStream();
+            objectOutputStream = new ObjectOutputStream(outputStream);
+            objectOutputStream.writeObject(source);
+            objectOutputStream.flush();
+            return outputStream.toByteArray();
+        } catch (IOException io) {
+            Log.e(getClass().getSimpleName(), "Failed to serialize object for storage", io);
+            return null;
+        } finally {
+            closeStreams(outputStream, objectOutputStream);
+        }
+    }
+
+    @Override
+    public Object getColumnValue(Cursor cursor, int columnIndex) {
+
+        byte[] columnValue = cursor.getBlob(columnIndex);
+        InputStream inputStream = null;
+        ObjectInputStream objectInputStream = null;
+
+        try{
+
+            inputStream = new ByteArrayInputStream(columnValue);
+            objectInputStream = new ObjectInputStream(inputStream);
+
+            return objectInputStream.readObject();
+        }
+        catch (Exception ex) {
+            Log.e(getClass().getSimpleName(), "Failed to deserialize object", ex);
+        }
+        finally {
+            closeStreams(inputStream, objectInputStream);
+        }
+        return null;
+    }
+
+    @Override
+    public void setColumnValue(ContentValues contentValues, String key, Object value) {
+
+        contentValues.put(key, (byte[]) toSqlType(value));
+    }
+
+    private void closeStreams(Closeable... streams) {
+
+
+        try {
+            for (Closeable stream : streams) {
+                if(stream != null) stream.close();
+            }
+        } catch (IOException e) {
+            Log.e(getClass().getSimpleName(), "Failed to close streams");
+        }
+    }
+}
+```
+
+Now extend the column mapping factory to tell the ORM about our column mappings
+```java
+public class CustomColumnMapper extends SqlColumnMappingFactory {
+
+    private List<SqlColumnMapping> customMappings;
+
+    public CustomColumnMapper() {
+        super();
+
+        customMappings = new ArrayList<>();
+        customMappings.add(new ExampleColumnMapping());
+    }
+
+    @Override
+    public SqlColumnMapping findColumnMapping(Class<?> fieldType) {
+
+        for (SqlColumnMapping customMapping : customMappings) {
+
+            Class<?> javaType = customMapping.getJavaType();
+
+            if(javaType.equals(fieldType) || javaType.isAssignableFrom(fieldType)) {
+
+                return customMapping;
+            }
+        }
+        return super.findColumnMapping(fieldType);
+    }
+}
+```
+
+Now register your custom column mapping fatory with the ORM
+```XML
+        <meta-data android:name="MAPPING_FACTORY" android:value="za.co.cporm.example.app.mapping.CustomColumnMapper"/>
+```
+
+The ORM supports all of the major java primitive types and some extra ones like Date, Calendar and UUID.
