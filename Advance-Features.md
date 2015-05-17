@@ -184,3 +184,19 @@ Now register your custom column mapping fatory with the ORM
 ```
 
 The ORM supports all of the major java primitive types and some extra ones like Date, Calendar and UUID.
+
+### References
+CPOrm supports the lookup of reference objects in an easy to use way if you extend the Default Record class. To define a reference you need to include the Reference annotation on the field that references another table, you can then user the find referent method to lookup up any object references.
+
+```java
+public class User extends CPDefaultRecord {
+
+    @Column
+    @References(Role.class)
+    private long roleId;
+}
+
+//To find the role reference, just call the find Referent method with the reference to find.
+User user = Select.from(User.class).first();
+user.findReferent(Role.class).getRoleName();
+```
