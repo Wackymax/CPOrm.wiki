@@ -1,10 +1,10 @@
 # Performance
 CPOrm has a very decent performance, and compares favorably against other ORM's.  Here are some performance statics tested using and LG G3 running lollipop.
 
-* Single Inserts: 189 records in 1 second
-* Batch Inserts: 4600 records in 1 second
-* Single Updates: 243 records in 1 second
-* Reads no Cache: 12502 records in 1 second
+* Single Inserts: 203 records in 1 second
+* Batch Inserts: 4950 records in 1 second
+* Single Updates: 242 records in 1 second
+* Reads no Cache: 12 502 records in 1 second
 * Reads with Cache: 136 445 records in 1 second
 
 From the above statics one can see that the ORM performs reasonably well with single inserts and updates.  But considering most applications will not do that batch heavy processing, it still does remarkably well in that it just takes a couple of milliseconds per record.  
