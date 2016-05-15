@@ -3,7 +3,7 @@
 To start using the ORM you will first have to add it to your project.  The preferred way is to use a Gradle dependency:
 
 ```
-compile 'za.co.cporm:CPOrm:2.99'
+compile 'za.co.cporm:CPOrm:3.0'
 ```
 
 Now that the library has been included, you can start creating your domain model objects, this is an example of what it should look like.
