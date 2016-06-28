@@ -1,4 +1,4 @@
-To do inserts and updates in a transaction you have to keep a few things in mind.  The `CPOrmTransaction' will only accept records that extend the `CPDefaultRecord` class.  The reason for this is because android requires backreferences to have long id's as primary keys.  You will also have to annotate columns that should be back referenced with the `References` annotation.
+To do inserts and updates in a transaction you have to keep a few things in mind.  The `CPOrmTransaction` will only accept records that extend the `CPDefaultRecord` class.  The reason for this is because android requires backreferences to have long id's as primary keys.  You will also have to annotate columns that should be back referenced with the `References` annotation.
 
 You can create and commit a transaction like this:
 ````Java
